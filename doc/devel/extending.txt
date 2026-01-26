@@ -82,6 +82,22 @@ Without overriding is_bindable() to return true, attempting to use the
 module in a binder configuration will result in an error like:
 "Type 'my_inspector' is not bindable"
 
+==== Initializing Bindable Modules
+
+In addition to overriding is_bindable() to return true, bindable modules
+must be instantiated in the Lua configuration file before they are used in
+binder configuration. This can be done by adding a module initialization
+statement in snort.lua:
+
+    my_inspector = { }
+
+Alternatively, the module can be initialized from the command line:
+
+    snort --lua 'my_inspector = {}' -c snort.lua ...
+
+Without initializing the module in Lua, attempting to bind to it will result
+in an error like: "Couldn't bind 'my_inspector'"
+
 === Inspectors
 
 There are several types of inspector, which determines which inspectors are
